@@ -32,6 +32,9 @@ model Employee {
   comments      Comment[]
   notifications Notification[]
   events        Event[]
+  resetCodeHash String?
+  resetExpires  DateTime?
+  resetAttempts Int               @default(0)
 }
 
 model Project {
@@ -120,4 +123,12 @@ model Event {
   startsAt  DateTime
   endsAt    DateTime?
   attendees Employee[]
+}
+
+model session {
+  sid        String     @id @db.VarChar
+  sess       Json       @db.Json
+  expire     DateTime   @db.Timestamp(6)
+
+  @@index([expire], map: "IDX_session_expire")
 }

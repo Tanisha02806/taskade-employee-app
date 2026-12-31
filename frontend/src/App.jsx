@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router'
 import Splash from './pages/auth/Splash'
 import Login from './pages/auth/Login'
 import { Forgot, LinkSent, Verify, NewPassword, Updated } from './pages/auth/Recovery'
+import Home from './routes/Home'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/verify-code" element={<Verify />} />
         <Route path="/new-password" element={<NewPassword />} />
         <Route path="/password-updated" element={<Updated />} />
+        <Route path="/home" element={<Home />} />
       </Routes>
     </BrowserRouter>
   )
