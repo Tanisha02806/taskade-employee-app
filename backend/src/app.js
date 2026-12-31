@@ -1,17 +1,13 @@
 import express from 'express'
-import { prisma } from './config/prisma.js'
+import apiRoutes from './routes/index.js'
+import { notFound, errorHandler } from './middleware/errorHandler.js'
 
 const app = express()
 app.use(express.json())
 
-app.get('/api/health', async (req, res) => {
-    try {
-        await prisma.$queryRaw`SELECT 1`
-        res.json({ database: 'Connected' })
-    } catch (error) {
-        console.error(error)
-        res.status(500).jsson({ database: 'Not connected' })
-    }
-})
+app.use('/api', apiRoutes)
+
+app.use(notFound)
+app.use(errorHandler)
 
 export default app
