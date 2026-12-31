@@ -1,14 +1,20 @@
-import { useEffect, useState } from "react";
+import { BrowserRouter, Routes, Route } from 'react-router'
+import Splash from './pages/auth/Splash'
+import Login from './pages/auth/Login'
+import { Forgot, LinkSent, Verify, NewPassword, Updated } from './pages/auth/Recovery'
 
 export default function App() {
-  const [status, setStatus] = useState('Checking...')
-
-  useEffect(() => {
-    fetch('/api/health')
-    .then((res) => res.json())
-    .then((data) => setStatus(data.database))
-    .catch(() => setStatus('Backend not reachable'))
-  }, [])
-
-  return <h1 className="p-8 text-2xl font-bold">Database: {status}</h1>
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Splash />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/forgot-password" element={<Forgot />} />
+        <Route path="/link-sent" element={<LinkSent />} />
+        <Route path="/verify-code" element={<Verify />} />
+        <Route path="/new-password" element={<NewPassword />} />
+        <Route path="/password-updated" element={<Updated />} />
+      </Routes>
+    </BrowserRouter>
+  )
 }
